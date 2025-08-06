@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>$AIR Miner</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0d0d0d;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .coin-display {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .miner-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 20px #00f0ff;
+      border: 4px solid #00f0ff;
+    }
+
+    button {
+      background: #00f0ff;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(0,240,255,0.3);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .info {
+      margin-top: 1rem;
+      font-size: 1rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>$AIR Miner</h1>
+  <div class="coin-display">You have <span id="coins">0</span> $AIR</div>
+  <img src="https://i.imgur.com/GKZe5wZ.jpeg" alt="Miner Image" class="miner-image" />
+  <button onclick="upgradeMiner()">Upgrade Miner (+1 AIR/sec)<br>Cost: <span id="cost">20</span> $AIR</button>
+
+  <div class="info">
+    Miner Level: <span id="level">1</span> — Producing <span id="rate">1</span> $AIR/sec
+  </div>
+
+  <script>
+    let coins = 0;
+    let rate = 1;
+    let level = 1;
+    let upgradeCost = 20;
+
+    const coinsEl = document.getElementById("coins");
+    const rateEl = document.getElementById("rate");
+    const costEl = document.getElementById("cost");
+    const levelEl = document.getElementById("level");
+
+    function updateDisplay() {
+      coinsEl.textContent = coins.toFixed(0);
+      rateEl.textContent = rate;
+      costEl.textContent = upgradeCost;
+      levelEl.textContent = level;
+    }
+
+    function upgradeMiner() {
+      if (coins >= upgradeCost) {
+        coins -= upgradeCost;
+        rate += 1;
+        level += 1;
+        upgradeCost = Math.floor(upgradeCost * 1.5);
+        updateDisplay();
+      } else {
+        alert("Not enough $AIR to upgrade!");
+      }
+    }
+
+    setInterval(() => {
+      coins += rate;
+      updateDisplay();
+    }, 1000);
+
+    updateDisplay();
+  </script>
+</body>
+</html>
